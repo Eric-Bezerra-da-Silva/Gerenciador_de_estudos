@@ -1,0 +1,16 @@
+# Sobe só o PostgreSQL para desenvolvimento:  docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    container_name: gerenciador-estudos-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-gerenciador_estudos}
+      POSTGRES_USER: ${DB_USER:-gerenciador}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-gerenciador}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
